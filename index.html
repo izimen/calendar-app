@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prosty i elegancki kalendarz - projekt do nauki">
+    <title>Kalendarz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="lang.js"></script>
+    <script src="holidays.js"></script>
+    <script src="categories.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="calendar-wrapper">
+            <div class="top-controls">
+                <div class="control-group">
+                    <button id="langToggle" class="control-btn" title="Change language">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            </path>
+                        </svg>
+                        <span id="langText">PL</span>
+                    </button>
+                    <button id="themeToggle" class="control-btn" title="Toggle theme">
+                        <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <button id="settingsToggle" class="control-btn" title="Customize colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24">
+                            </path>
+                        </svg>
+                    </button>
+                    <button id="exportBtn" class="control-btn" title="Export events">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                    <button id="importBtn" class="control-btn" title="Import events">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Color Picker Modal -->
+            <div id="colorPickerModal" class="color-modal">
+                <div class="color-modal-content">
+                    <div class="color-modal-header">
+                        <h3 data-lang-key="customizeColors">Dostosuj kolory</h3>
+                        <button id="closeColorModal" class="close-btn-small">×</button>
+                    </div>
+                    <div class="color-presets">
+                        <div class="preset-item" data-accent="#6c5ce7" data-bg="#0f0f1e" data-card="#16213e"
+                            title="Default Purple">
+                            <div class="preset-circle"
+                                style="background: linear-gradient(135deg, #6c5ce7 0%, #16213e 100%)"></div>
+                        </div>
+                        <div class="preset-item" data-accent="#3b82f6" data-bg="#0c1222" data-card="#1e293b"
+                            title="Ocean Blue">
+                            <div class="preset-circle"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1e293b 100%)"></div>
+                        </div>
+                        <div class="preset-item" data-accent="#10b981" data-bg="#0a1f1a" data-card="#1a3a2e"
+                            title="Forest Green">
+                            <div class="preset-circle"
+                                style="background: linear-gradient(135deg, #10b981 0%, #1a3a2e 100%)"></div>
+                        </div>
+                        <div class="preset-item" data-accent="#f59e0b" data-bg="#1f1508" data-card="#3a2a1a"
+                            title="Sunset Orange">
+                            <div class="preset-circle"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #3a2a1a 100%)"></div>
+                        </div>
+                        <div class="preset-item" data-accent="#ec4899" data-bg="#1f0a1a" data-card="#3a1a2e"
+                            title="Pink Rose">
+                            <div class="preset-circle"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #3a1a2e 100%)"></div>
+                        </div>
+                        <div class="preset-item" data-accent="#8b5cf6" data-bg="#14081f" data-card="#2a1a3a"
+                            title="Royal Purple">
+                            <div class="preset-circle"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #2a1a3a 100%)"></div>
+                        </div>
+                    </div>
+                    <div class="custom-colors">
+                        <div class="custom-color-row">
+                            <label data-lang-key="accentColor">Akcent</label>
+                            <input type="color" id="accentColor" value="#6c5ce7">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-header">
+                <button id="prevMonth" class="nav-btn" aria-label="Poprzedni miesiąc">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <h1 id="currentMonth" class="month-year"></h1>
+                <button id="nextMonth" class="nav-btn" aria-label="Następny miesiąc">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="view-toggle">
+                <button id="monthViewBtn" class="view-btn active" data-lang-key="monthView">Miesiąc</button>
+                <button id="weekViewBtn" class="view-btn" data-lang-key="weekView">Tydzień</button>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="weekday-header">Pon</div>
+                <div class="weekday-header">Wt</div>
+                <div class="weekday-header">Śr</div>
+                <div class="weekday-header">Czw</div>
+                <div class="weekday-header">Pt</div>
+                <div class="weekday-header">Sob</div>
+                <div class="weekday-header">Nie</div>
+
+                <div id="calendarDays" class="calendar-days"></div>
+            </div>
+
+            <div class="today-info">
+                <span id="todayDate"></span>
+            </div>
+
+            <div class="keyboard-shortcuts-info">
+                <span data-lang-key="keyboardShortcuts">Skróty klawiszowe: N - Nowe wydarzenie | T - Dzisiaj | ESC -
+                    Zamknij | ← → - Nawigacja</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Dodaj wydarzenie</h2>
+                <button id="closeModal" class="close-btn" aria-label="Zamknij">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle" data-lang-key="eventTitle">Tytuł wydarzenia</label>
+                    <input type="text" id="eventTitle" required data-lang-key="eventPlaceholder"
+                        placeholder="Np. Spotkanie, Urodziny...">
+                </div>
+                <div class="form-group">
+                    <label for="eventCategory" data-lang-key="category">Kategoria</label>
+                    <select id="eventCategory" class="category-select">
+                        <option value="work">💼 Praca</option>
+                        <option value="personal">👤 Osobiste</option>
+                        <option value="birthday">🎂 Urodziny</option>
+                        <option value="holiday">🎉 Święto</option>
+                        <option value="other" selected>📌 Inne</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription" data-lang-key="eventDescription">Opis (opcjonalnie)</label>
+                    <textarea id="eventDescription" rows="3" data-lang-key="descPlaceholder"
+                        placeholder="Dodaj szczegóły..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary"
+                        data-lang-key="cancel">Anuluj</button>
+                    <button type="submit" class="btn btn-primary" data-lang-key="save">Zapisz</button>
+                </div>
+            </form>
+            <div id="eventsList" class="events-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
